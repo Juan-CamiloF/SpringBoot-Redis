@@ -1,0 +1,16 @@
+services:
+  redis:
+      image: redis:7
+      container_name: redis-local
+      ports:
+        - "6379:6379"
+      volumes:
+        - redis_data:/data
+      healthcheck:
+        test: ["CMD", "redis-cli","-a", "PING"]
+        interval: 5s
+        timeout: 3s
+        retries: 10
+      restart: unless-stopped
+volumes:
+  redis_data:
